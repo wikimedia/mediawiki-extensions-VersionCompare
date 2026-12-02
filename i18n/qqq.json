@@ -21,5 +21,14 @@
 	"version-compare-url-field-help-2": "Field help",
 	"version-compare-hide-diff-field-label": "Field label",
 	"version-compare-hide-match-field-label": "Field label",
-	"version-compare-ignore-version-field-label": "Field label"
+	"version-compare-ignore-version-field-label": "Field label",
+	"version-compare-noscript": "Shown instead of the comparison when JavaScript is disabled.",
+	"version-compare-loading": "Shown while a wiki's version information is being fetched.\n{{Identical|Loading}}",
+	"version-compare-url-invalid": "Error message.\n\nParameters:\n* $1 - the URL entered by the user",
+	"version-compare-private-error": "Error message shown when a wiki's API refuses to give its version information to an anonymous request.\n\nParameters:\n* $1 - the API URL",
+	"version-compare-paste-help": "Instructions shown after an error, followed by a link labelled {{msg-mw|version-compare-paste-link}} and a text box.",
+	"version-compare-paste-link": "Link text. The link opens the wiki's API response in a new tab.",
+	"version-compare-paste-label": "Accessible label of the text box for pasting an API response.\n\nParameters:\n* $1 - the API URL",
+	"version-compare-paste-button": "Button label.\n{{Identical|Compare}}",
+	"version-compare-paste-invalid": "Error message shown when the pasted text is not a siteinfo API response."
 }
