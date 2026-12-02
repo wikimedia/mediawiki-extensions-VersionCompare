@@ -30,14 +30,54 @@
 	},
 	"ResourceModules": {
 		"ext.VersionCompare": {
+			"packageFiles": [
+				"VersionCompare.js",
+				"compare.js"
+			],
 			"styles": [
 				"VersionCompare.css"
+			],
+			"messages": [
+				"version-compare-loading",
+				"version-compare-no-version",
+				"version-compare-no-logo",
+				"version-compare-database-label",
+				"version-compare-extension-count-label",
+				"version-compare-unique-extension-count-label",
+				"version-compare-same-extension-count-label",
+				"version-compare-url-error",
+				"version-compare-url-invalid",
+				"version-compare-private-error",
+				"version-compare-paste-help",
+				"version-compare-paste-link",
+				"version-compare-paste-label",
+				"version-compare-paste-button",
+				"version-compare-paste-invalid"
+			],
+			"dependencies": [
+				"mediawiki.util"
 			]
 		}
 	},
 	"ResourceFileModulePaths": {
 		"localBasePath": "resources",
 		"remoteExtPath": "VersionCompare/resources"
+	},
+	"QUnitTestModule": {
+		"localBasePath": "",
+		"remoteExtPath": "VersionCompare",
+		"packageFiles": [
+			"tests/qunit/compare.test.js",
+			"resources/compare.js"
+		],
+		"messages": [
+			"version-compare-no-version",
+			"version-compare-no-logo",
+			"version-compare-database-label",
+			"version-compare-extension-count-label",
+			"version-compare-unique-extension-count-label",
+			"version-compare-same-extension-count-label"
+		]
 	},
 	"manifest_version": 2
 }
