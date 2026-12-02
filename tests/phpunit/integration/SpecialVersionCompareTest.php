@@ -15,8 +15,12 @@ class SpecialVersionCompareTest extends SpecialPageTestBase {
 		$this->setService( 'HttpRequestFactory', $factory );
 	}
 
+	private bool $including = false;
+
 	protected function newSpecialPage() {
-		return new SpecialVersionCompare();
+		$page = new SpecialVersionCompare();
+		$page->including( $this->including );
+		return $page;
 	}
 
 	public function testRendersPlaceholderWithoutFetching() {
@@ -42,6 +46,30 @@ class SpecialVersionCompareTest extends SpecialPageTestBase {
 		$this->assertStringContainsString( 'data-hidediff="1"', $html );
 		$this->assertStringContainsString( 'data-hidematch="0"', $html );
 		$this->assertStringContainsString( '(version-compare-noscript)', $html );
+		$this->assertStringContainsString( 'data-filters="1"', $html );
+	}
+
+	public function testFiltersAreHiddenFieldsInTheForm() {
+		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [
+			'url2' => 'https://a.example.org/w/api.php',
+			'hidematch' => '1',
+		] ) );
+		$this->assertStringNotContainsString( 'type="checkbox"', $html );
+		$this->assertSame( 1, substr_count( $html, '(version-compare-url-help)' ) );
+		$this->assertMatchesRegularExpression(
+			'/<input[^>]*type="hidden"[^>]*name="hidematch"[^>]*value="1"|' .
+				'<input[^>]*name="hidematch"[^>]*type="hidden"[^>]*value="1"/',
+			$html
+		);
+		$this->assertMatchesRegularExpression( '/<input[^>]*name="hidediff"[^>]*value="0"/', $html );
+	}
+
+	public function testNoFilterBarWhenIncluded() {
+		$this->including = true;
+		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [
+			'url2' => 'https://a.example.org/w/api.php',
+		] ) );
+		$this->assertStringContainsString( 'data-filters="0"', $html );
 	}
 
 	public function testNoComparisonWithoutUrls() {

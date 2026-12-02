@@ -29,13 +29,16 @@
 		"VersionCompareAlias": "i18n/VersionCompare.i18n.alias.php"
 	},
 	"ResourceModules": {
+		"ext.VersionCompare.styles": {
+			"styles": [
+				"VersionCompare.css"
+			]
+		},
 		"ext.VersionCompare": {
 			"packageFiles": [
 				"VersionCompare.js",
-				"compare.js"
-			],
-			"styles": [
-				"VersionCompare.css"
+				"compare.js",
+				"filters.js"
 			],
 			"messages": [
 				"version-compare-loading",
@@ -52,10 +55,15 @@
 				"version-compare-paste-link",
 				"version-compare-paste-label",
 				"version-compare-paste-button",
-				"version-compare-paste-invalid"
+				"version-compare-paste-invalid",
+				"version-compare-filters",
+				"version-compare-hide-diff-field-label",
+				"version-compare-hide-match-field-label",
+				"version-compare-ignore-version-field-label"
 			],
 			"dependencies": [
-				"mediawiki.util"
+				"mediawiki.util",
+				"oojs-ui-core"
 			]
 		}
 	},
@@ -67,8 +75,11 @@
 		"localBasePath": "",
 		"remoteExtPath": "VersionCompare",
 		"packageFiles": [
+			"tests/qunit/index.js",
 			"tests/qunit/compare.test.js",
-			"resources/compare.js"
+			"tests/qunit/filters.test.js",
+			"resources/compare.js",
+			"resources/filters.js"
 		],
 		"messages": [
 			"version-compare-no-version",
@@ -76,7 +87,14 @@
 			"version-compare-database-label",
 			"version-compare-extension-count-label",
 			"version-compare-unique-extension-count-label",
-			"version-compare-same-extension-count-label"
+			"version-compare-same-extension-count-label",
+			"version-compare-filters",
+			"version-compare-hide-diff-field-label",
+			"version-compare-hide-match-field-label",
+			"version-compare-ignore-version-field-label"
+		],
+		"dependencies": [
+			"oojs-ui-core"
 		]
 	},
 	"manifest_version": 2

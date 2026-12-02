@@ -8,6 +8,7 @@
  * its API response.
  */
 const compare = require( './compare.js' );
+const filters = require( './filters.js' );
 
 /**
  * @param {URL} apiUrl
@@ -141,6 +142,29 @@ function getVersionInfo( url, status ) {
 	);
 }
 
+/**
+ * Keep the form's hidden filter fields and the address bar in step with the
+ * filter bar, so that submitting new URLs, or sharing the address, keeps the
+ * current filters.
+ *
+ * @param {Object} options
+ */
+function saveOptions( options ) {
+	const url = new URL( location.href );
+	Object.keys( options ).forEach( ( name ) => {
+		const selector = 'form.mw-htmlform input[type="hidden"][name="' + name + '"]';
+		Array.from( document.querySelectorAll( selector ) ).forEach( ( input ) => {
+			input.value = options[ name ] ? '1' : '0';
+		} );
+		if ( options[ name ] ) {
+			url.searchParams.set( name, '1' );
+		} else {
+			url.searchParams.delete( name );
+		}
+	} );
+	history.replaceState( history.state, '', url.href );
+}
+
 function run( container ) {
 	if ( container.dataset.versionCompareStarted ) {
 		return;
@@ -160,9 +184,19 @@ function run( container ) {
 		getVersionInfo( container.dataset.url1 || '', status1 ),
 		getVersionInfo( container.dataset.url2 || '', status2 )
 	] ).then( ( [ info1, info2 ] ) => {
-		if ( info1 !== null && info2 !== null ) {
-			container.appendChild( compare.renderComparison( info1, info2, options ) );
+		if ( info1 === null || info2 === null ) {
+			return;
 		}
+		let table = compare.renderComparison( info1, info2, options );
+		if ( container.dataset.filters === '1' ) {
+			container.appendChild( filters.createFilterBar( options, ( newOptions ) => {
+				const newTable = compare.renderComparison( info1, info2, newOptions );
+				table.replaceWith( newTable );
+				table = newTable;
+				saveOptions( newOptions );
+			} ) );
+		}
+		container.appendChild( table );
 	} );
 }
 
