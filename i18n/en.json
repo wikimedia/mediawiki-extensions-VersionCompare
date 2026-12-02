@@ -19,5 +19,14 @@
 	"version-compare-url-field-help-2": "API URL (ending in api.php) of the second wiki to compare. Will use the current wiki if left blank.",
 	"version-compare-hide-diff-field-label": "Hide extensions/skins that are different",
 	"version-compare-hide-match-field-label": "Hide extensions/skins that match",
-	"version-compare-ignore-version-field-label": "Ignore version when deciding if extensions/skins match"
+	"version-compare-ignore-version-field-label": "Ignore version when deciding if extensions/skins match",
+	"version-compare-noscript": "Comparing wikis requires JavaScript.",
+	"version-compare-loading": "Loading…",
+	"version-compare-url-invalid": "$1 is not a valid http or https URL.",
+	"version-compare-private-error": "$1 is a private wiki, or it does not allow this wiki to read its version information.",
+	"version-compare-paste-help": "To compare it anyway, open its API response in a browser where you can read that wiki, copy all of it, and paste it here.",
+	"version-compare-paste-link": "Open the API response",
+	"version-compare-paste-label": "API response for $1",
+	"version-compare-paste-button": "Compare",
+	"version-compare-paste-invalid": "That is not a valid API response. Copy the whole response and try again."
 }
