@@ -1,13 +1,13 @@
 {
 	"name": "VersionCompare",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"author": [
 		"[https://www.mediawiki.org/wiki/User:Cindy.cicalese Cindy Cicalese]"
 	],
 	"url": "https://www.mediawiki.org/wiki/Extension:VersionCompare",
 	"descriptionmsg": "version-compare-desc",
 	"license-name": "GPL-2.0-or-later",
-	"type": "other",
+	"type": "specialpage",
 	"requires": {
 		"MediaWiki": ">= 1.40.0",
 		"platform": {
@@ -78,6 +78,8 @@
 			"tests/qunit/index.js",
 			"tests/qunit/compare.test.js",
 			"tests/qunit/filters.test.js",
+			"tests/qunit/VersionCompare.test.js",
+			"resources/VersionCompare.js",
 			"resources/compare.js",
 			"resources/filters.js"
 		],
@@ -91,9 +93,19 @@
 			"version-compare-filters",
 			"version-compare-hide-diff-field-label",
 			"version-compare-hide-match-field-label",
-			"version-compare-ignore-version-field-label"
+			"version-compare-ignore-version-field-label",
+			"version-compare-loading",
+			"version-compare-url-error",
+			"version-compare-url-invalid",
+			"version-compare-private-error",
+			"version-compare-paste-help",
+			"version-compare-paste-link",
+			"version-compare-paste-label",
+			"version-compare-paste-button",
+			"version-compare-paste-invalid"
 		],
 		"dependencies": [
+			"mediawiki.util",
 			"oojs-ui-core"
 		]
 	},
