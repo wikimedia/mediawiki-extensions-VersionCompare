@@ -1,7 +1,10 @@
 <?php
 
 use MediaWiki\Http\HttpRequestFactory;
+use MediaWiki\MainConfigNames;
+use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Request\FauxRequest;
+use MediaWiki\Title\Title;
 
 /**
  * @covers \SpecialVersionCompare
@@ -75,5 +78,19 @@ class SpecialVersionCompareTest extends SpecialPageTestBase {
 	public function testNoComparisonWithoutUrls() {
 		[ $html ] = $this->executeSpecialPage( '', new FauxRequest( [] ) );
 		$this->assertStringNotContainsString( 'version-compare-result', $html );
+	}
+
+	public function testTranscludingPageStaysCacheable() {
+		$this->overrideConfigValue( MainConfigNames::MiserMode, false );
+		$parser = $this->getServiceContainer()->getParserFactory()->create();
+
+		$output = $parser->parse(
+			'{{Special:VersionCompare|url2=https://a.example.org/w/api.php}}',
+			Title::makeTitle( NS_MAIN, 'VersionCompareTest' ),
+			ParserOptions::newFromAnon()
+		);
+
+		$this->assertStringContainsString( 'version-compare-result', $output->getContentHolderText() );
+		$this->assertGreaterThan( 0, $output->getCacheExpiry() );
 	}
 }

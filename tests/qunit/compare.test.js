@@ -165,6 +165,51 @@ QUnit.test( 'renderComparison options', ( assert ) => {
 	assert.deepEqual( names( { hidematch: true, ignoreversion: true } ), [] );
 } );
 
+QUnit.test( 'renderComparison compares the commit of extensions without a version', ( assert ) => {
+	const info1 = compare.toVersionInfo( siteinfo( {}, [
+		{ name: 'Same', 'vcs-version': 'abc' },
+		{ name: 'Changed', 'vcs-version': 'abc' },
+		{ name: 'Versioned', version: '1.0', 'vcs-version': 'abc' },
+		{ name: 'OneVersioned', version: '1.0' }
+	] ), BASE );
+	const info2 = compare.toVersionInfo( siteinfo( {}, [
+		{ name: 'Same', 'vcs-version': 'abc' },
+		{ name: 'Changed', 'vcs-version': 'def' },
+		{ name: 'Versioned', version: '1.0', 'vcs-version': 'def' },
+		{ name: 'OneVersioned', 'vcs-version': 'abc' }
+	] ), BASE );
+	const names = rowTexts( compare.renderComparison( info1, info2, { hidediff: true } ) )
+		.map( ( r ) => r[ 0 ] );
+
+	assert.true( names.includes( 'Same' ) );
+	assert.true( names.includes( 'Versioned' ), 'the version decides when there is one' );
+	assert.false( names.includes( 'Changed' ) );
+	assert.false( names.includes( 'OneVersioned' ) );
+} );
+
+QUnit.test( 'renderComparison marks the headers of columns and rows', ( assert ) => {
+	const info = compare.toVersionInfo( siteinfo( {}, [ { name: 'Cite' } ] ), BASE );
+	const table = compare.renderComparison( info, info, {} );
+	const [ corner, ...wikis ] = Array.from( table.rows[ 0 ].cells );
+
+	assert.strictEqual( corner.tagName, 'TD' );
+	assert.deepEqual( wikis.map( ( cell ) => cell.getAttribute( 'scope' ) ), [ 'col', 'col' ] );
+	Array.from( table.rows ).slice( 1 ).forEach( ( row ) => {
+		assert.strictEqual( row.cells[ 0 ].getAttribute( 'scope' ), 'row', row.cells[ 0 ].textContent );
+	} );
+} );
+
+QUnit.test( 'renderComparison sorts extensions regardless of case', ( assert ) => {
+	const info = compare.toVersionInfo( siteinfo( {}, [
+		{ name: 'intersection' }, { name: 'Babel' }, { name: 'Cite' }
+	] ), BASE );
+	const names = rowTexts( compare.renderComparison( info, info, {} ) )
+		.map( ( r ) => r[ 0 ] )
+		.filter( ( name ) => [ 'intersection', 'Babel', 'Cite' ].includes( name ) );
+
+	assert.deepEqual( names, [ 'Babel', 'Cite', 'intersection' ] );
+} );
+
 QUnit.test( 'renderComparison shows only http(s) logos', ( assert ) => {
 	const info = compare.toVersionInfo( siteinfo( { logo: '/logo.png' }, [] ), BASE );
 	const img = compare.renderComparison( info, info, {} ).querySelector( 'img' );

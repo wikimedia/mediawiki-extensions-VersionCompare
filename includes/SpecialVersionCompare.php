@@ -16,6 +16,16 @@ class SpecialVersionCompare extends IncludableSpecialPage {
 	}
 
 	/**
+	 * The output depends only on the parameters, so a page that transcludes
+	 * this one can stay in the parser cache.
+	 *
+	 * @inheritDoc
+	 */
+	public function maxIncludeCacheTime() {
+		return false;
+	}
+
+	/**
 	 * @inheritDoc
 	 */
 	public function execute( $subPage ) {
