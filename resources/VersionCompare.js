@@ -76,20 +76,20 @@ function askForPaste( status, displayUrl, apiUrl ) {
 		link.textContent = mw.msg( 'version-compare-paste-link' );
 		help.appendChild( link );
 
-		const textarea = document.createElement( 'textarea' );
-		textarea.rows = 6;
-		textarea.setAttribute( 'aria-label', mw.msg( 'version-compare-paste-label', displayUrl ) );
+		const textarea = new OO.ui.MultilineTextInputWidget( { rows: 6 } );
+		textarea.$input.attr( 'aria-label', mw.msg( 'version-compare-paste-label', displayUrl ) );
 
 		const invalid = errorMessage( mw.msg( 'version-compare-paste-invalid' ) );
 		invalid.hidden = true;
 
-		const button = document.createElement( 'button' );
-		button.type = 'button';
-		button.textContent = mw.msg( 'version-compare-paste-button' );
-		button.addEventListener( 'click', () => {
+		const button = new OO.ui.ButtonWidget( {
+			label: mw.msg( 'version-compare-paste-button' ),
+			flags: [ 'primary', 'progressive' ]
+		} );
+		button.on( 'click', () => {
 			let info = null;
 			try {
-				info = compare.toVersionInfo( JSON.parse( textarea.value ), apiUrl.href );
+				info = compare.toVersionInfo( JSON.parse( textarea.getValue() ), apiUrl.href );
 			} catch ( e ) {}
 			if ( info === null ) {
 				invalid.hidden = false;
@@ -101,7 +101,7 @@ function askForPaste( status, displayUrl, apiUrl ) {
 
 		const form = document.createElement( 'div' );
 		form.className = 'version-compare-paste';
-		form.append( help, textarea, invalid, button );
+		form.append( help, textarea.$element[ 0 ], invalid, button.$element[ 0 ] );
 		status.appendChild( form );
 	} );
 }
@@ -176,8 +176,11 @@ function run( container ) {
 		hidematch: container.dataset.hidematch === '1',
 		ignoreversion: container.dataset.ignoreversion === '1'
 	};
-	const status1 = document.createElement( 'div' );
-	const status2 = document.createElement( 'div' );
+	const [ status1, status2 ] = [ 1, 2 ].map( () => {
+		const status = document.createElement( 'div' );
+		status.setAttribute( 'aria-live', 'polite' );
+		return status;
+	} );
 	container.append( status1, status2 );
 
 	Promise.all( [
@@ -203,3 +206,9 @@ function run( container ) {
 mw.hook( 'wikipage.content' ).add( ( $content ) => {
 	$content.find( '.version-compare-result' ).each( ( i, container ) => run( container ) );
 } );
+
+module.exports = {
+	fetchSiteinfo,
+	getVersionInfo,
+	saveOptions
+};
