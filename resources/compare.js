@@ -71,7 +71,7 @@ function buildApiUrl( url ) {
 	}
 	parsed.searchParams.set( 'action', 'query' );
 	parsed.searchParams.set( 'meta', 'siteinfo' );
-	parsed.searchParams.set( 'siprop', 'general|extensions|skins' );
+	parsed.searchParams.set( 'siprop', 'general|extensions' );
 	parsed.searchParams.set( 'format', 'json' );
 	parsed.searchParams.delete( 'callback' );
 	parsed.searchParams.delete( 'origin' );
@@ -172,6 +172,21 @@ function identicalProperties( info1, info2, properties ) {
 	} );
 }
 
+/**
+ * Extensions without a version, often ones installed from git, are told apart
+ * by their commit.
+ *
+ * @param {Object} extension1
+ * @param {Object} extension2
+ * @return {boolean}
+ */
+function sameVersion( extension1, extension2 ) {
+	if ( hasProperty( extension1, 'version' ) || hasProperty( extension2, 'version' ) ) {
+		return extension1.version === extension2.version;
+	}
+	return extension1[ 'vcs-version' ] === extension2[ 'vcs-version' ];
+}
+
 function versionCell( info, properties, attributes ) {
 	if ( info === null ) {
 		return element( 'td', attributes, [ paragraph( '∅' ) ] );
@@ -214,7 +229,11 @@ function formatRow( label, info1, info2, properties, match, options ) {
 	} else if ( match === false ) {
 		headerClass = 'version-compare-different';
 	}
-	const header = element( 'th', headerClass ? { class: headerClass } : {}, [ paragraph( label ) ] );
+	const headerAttributes = { scope: 'row' };
+	if ( headerClass ) {
+		headerAttributes.class = headerClass;
+	}
+	const header = element( 'th', headerAttributes, [ paragraph( label ) ] );
 
 	if ( identicalProperties( info1, info2, properties ) ) {
 		return element( 'tr', {}, [ header, versionCell( info1, properties, { colspan: '2' } ) ] );
@@ -230,7 +249,7 @@ function wikiHeader( info, className ) {
 	const logo = info.logo ?
 		element( 'img', { src: info.logo, alt: '', referrerpolicy: 'no-referrer' } ) :
 		element( 'em', {}, [ mw.msg( 'version-compare-no-logo' ) ] );
-	return element( 'th', { class: className, width: '35%' }, [
+	return element( 'th', { class: className + ' version-compare-wiki-header', scope: 'col' }, [
 		logo,
 		paragraph( info.wikiid ),
 		paragraph( info.servername )
@@ -249,7 +268,7 @@ function wikiHeader( info, className ) {
 function renderComparison( info1, info2, options ) {
 	const rows = [];
 	rows.push( element( 'tr', {}, [
-		element( 'th' ),
+		element( 'td' ),
 		wikiHeader( info1, 'version-compare-wiki-1' ),
 		wikiHeader( info2, 'version-compare-wiki-2' )
 	] ) );
@@ -259,9 +278,10 @@ function renderComparison( info1, info2, options ) {
 	rows.push( formatRow( mw.msg( 'version-compare-database-label' ), info1, info2,
 		[ 'dbtype', 'dbversion' ], null, options ) );
 
+	const collator = new Intl.Collator( undefined, { sensitivity: 'base', numeric: true } );
 	const names = Array.from(
 		new Set( [ ...info1.extensions.keys(), ...info2.extensions.keys() ] )
-	).sort();
+	).sort( collator.compare );
 	let unique1 = 0;
 	let unique2 = 0;
 	names.forEach( ( name ) => {
@@ -274,7 +294,7 @@ function renderComparison( info1, info2, options ) {
 			unique1++;
 		}
 		const match = extension1 !== null && extension2 !== null &&
-			( options.ignoreversion || extension1.version === extension2.version );
+			( options.ignoreversion || sameVersion( extension1, extension2 ) );
 		rows.push(
 			formatRow( name, extension1, extension2, EXTENSION_PROPERTIES, match, options )
 		);
@@ -287,7 +307,9 @@ function renderComparison( info1, info2, options ) {
 		{ 'unique-extension-count': String( unique2 ) },
 		[ 'unique-extension-count' ], null, options ) );
 	rows.push( element( 'tr', {}, [
-		element( 'th', {}, [ paragraph( mw.msg( 'version-compare-same-extension-count-label' ) ) ] ),
+		element( 'th', { scope: 'row' }, [
+			paragraph( mw.msg( 'version-compare-same-extension-count-label' ) )
+		] ),
 		element( 'td', { colspan: '2' }, [ paragraph( String( info1.extensions.size - unique1 ) ) ] )
 	] ) );
 
