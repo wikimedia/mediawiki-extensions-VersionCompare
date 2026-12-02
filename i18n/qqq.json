@@ -16,12 +16,11 @@
 	"version-compare-no-logo": "Indicates that there is no logo for this site",
 	"version-compare-url-error": "Error message",
 	"version-compare-url-field-label-1": "{{optional}}\nField label",
-	"version-compare-url-field-help-1": "Field help",
 	"version-compare-url-field-label-2": "{{optional}}\nField label",
-	"version-compare-url-field-help-2": "Field help",
-	"version-compare-hide-diff-field-label": "Field label",
-	"version-compare-hide-match-field-label": "Field label",
-	"version-compare-ignore-version-field-label": "Field label",
+	"version-compare-url-help": "Instructions shown once above the two API URL fields, {{msg-mw|version-compare-url-field-label-1}} and {{msg-mw|version-compare-url-field-label-2}}.",
+	"version-compare-hide-diff-field-label": "Label of a checkbox in the filter bar above the comparison table. The checkboxes are grouped as {{msg-mw|version-compare-filters}}.",
+	"version-compare-hide-match-field-label": "Label of a checkbox in the filter bar above the comparison table. The checkboxes are grouped as {{msg-mw|version-compare-filters}}.",
+	"version-compare-ignore-version-field-label": "Label of a checkbox in the filter bar above the comparison table. The checkboxes are grouped as {{msg-mw|version-compare-filters}}.",
 	"version-compare-noscript": "Shown instead of the comparison when JavaScript is disabled.",
 	"version-compare-loading": "Shown while a wiki's version information is being fetched.\n{{Identical|Loading}}",
 	"version-compare-url-invalid": "Error message.\n\nParameters:\n* $1 - the URL entered by the user",
@@ -30,5 +29,6 @@
 	"version-compare-paste-link": "Link text. The link opens the wiki's API response in a new tab.",
 	"version-compare-paste-label": "Accessible label of the text box for pasting an API response.\n\nParameters:\n* $1 - the API URL",
 	"version-compare-paste-button": "Button label.\n{{Identical|Compare}}",
-	"version-compare-paste-invalid": "Error message shown when the pasted text is not a siteinfo API response."
+	"version-compare-paste-invalid": "Error message shown when the pasted text is not a siteinfo API response.",
+	"version-compare-filters": "Accessible label, read by screen readers, of the group of checkboxes above the comparison table.\n{{Identical|Filter}}"
 }

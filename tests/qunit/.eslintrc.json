@@ -2,5 +2,12 @@
 	"extends": [
 		"wikimedia/qunit",
 		"../../.eslintrc.json"
-	]
+	],
+	"parserOptions": {
+		"ecmaVersion": 2017
+	},
+	"rules": {
+		"es-x/no-async-functions": "off",
+		"es-x/no-array-prototype-includes": "off"
+	}
 }

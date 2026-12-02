@@ -18,6 +18,15 @@
 .version-compare-table p {
 	margin: 0;
 	line-height: 1.2em;
+	/* Git hashes and long names would otherwise widen the table past a phone screen. */
+	overflow-wrap: anywhere;
+}
+
+@media ( max-width: 640px ) {
+	.version-compare-table th,
+	.version-compare-table td {
+		padding: 4px;
+	}
 }
 
 /* stylelint-disable-next-line block-no-empty */
@@ -40,4 +49,52 @@
 	box-sizing: border-box;
 	width: 100%;
 	font-family: monospace;
+}
+
+/* More specific than OOUI's own gap, which loads after this. */
+.version-compare-filters.oo-ui-horizontalLayout {
+	justify-content: center;
+	gap: 4px 1.5em;
+	margin-top: 12px;
+	font-size: 0.875em;
+}
+
+/* Centered rows that wrap are hard to scan. */
+@media ( max-width: 640px ) {
+	.version-compare-filters.oo-ui-horizontalLayout {
+		justify-content: flex-start;
+	}
+}
+
+.version-compare-filters + .version-compare-table {
+	margin-top: 8px;
+}
+
+.mw-htmlform > .version-compare-url-field {
+	display: inline-block;
+	box-sizing: border-box;
+	width: calc( 50% - 0.75em );
+	margin-top: 0;
+	vertical-align: top;
+}
+
+.mw-htmlform > .version-compare-url-field + .version-compare-url-field {
+	margin-left: 1em;
+}
+
+.mw-htmlform > .version-compare-url-field ~ .mw-htmlform-submit-buttons {
+	margin-top: 8px;
+	text-align: center;
+}
+
+@media ( max-width: 640px ) {
+	.mw-htmlform > .version-compare-url-field {
+		display: block;
+		width: auto;
+	}
+
+	.mw-htmlform > .version-compare-url-field + .version-compare-url-field {
+		margin-top: 8px;
+		margin-left: 0;
+	}
 }
