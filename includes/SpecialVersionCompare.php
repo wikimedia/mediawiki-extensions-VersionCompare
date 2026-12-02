@@ -22,50 +22,50 @@ class SpecialVersionCompare extends IncludableSpecialPage {
 		$request = $this->getRequest();
 		$output = $this->getOutput();
 		$this->setHeaders();
+		$output->addModuleStyles( 'ext.VersionCompare.styles' );
 		$output->addModules( 'ext.VersionCompare' );
 
 		$url1 = trim( $request->getText( 'url1' ) );
 		$url2 = trim( $request->getText( 'url2' ) );
+		$filters = [
+			'hidediff' => $request->getBool( 'hidediff' ),
+			'hidematch' => $request->getBool( 'hidematch' ),
+			'ignoreversion' => $request->getBool( 'ignoreversion' ),
+		];
 
 		if ( !$this->including() ) {
 			$formDescriptor = [
 				'urlfield1' => [
 					'label-message' => 'version-compare-url-field-label-1',
-					'help-message' => 'version-compare-url-field-help-1',
 					'class' => HTMLTextField::class,
+					'cssclass' => 'version-compare-url-field',
 					'default' => $url1,
 					'name' => 'url1'
 				],
 				'urlfield2' => [
 					'label-message' => 'version-compare-url-field-label-2',
-					'help-message' => 'version-compare-url-field-help-2',
 					'class' => HTMLTextField::class,
+					'cssclass' => 'version-compare-url-field',
 					'default' => $url2,
 					'name' => 'url2'
 				],
-				'hidedifffield' => [
-					'label-message' => 'version-compare-hide-diff-field-label',
-					'class' => HTMLCheckField::class,
-					'default' => false,
-					'name' => 'hidediff'
-				],
-				'hidematchfield' => [
-					'label-message' => 'version-compare-hide-match-field-label',
-					'class' => HTMLCheckField::class,
-					'default' => false,
-					'name' => 'hidematch'
-				],
-				'ignoreversionfield' => [
-					'label-message' => 'version-compare-ignore-version-field-label',
-					'class' => HTMLCheckField::class,
-					'default' => false,
-					'name' => 'ignoreversion'
-				],
 			];
+			// The filters are set from the filter bar above the comparison;
+			// these keep them when new URLs are submitted.
+			foreach ( $filters as $name => $value ) {
+				$formDescriptor[$name . 'field'] = [
+					'class' => HTMLHiddenField::class,
+					'default' => $value ? '1' : '0',
+					'name' => $name
+				];
+			}
 
 			$htmlForm =
 				HTMLForm::factory( 'ooui', $formDescriptor, $this->getContext() );
 			$htmlForm->setMethod( 'get' );
+			$htmlForm->addHeaderHtml(
+				Html::element( 'p', [], $this->msg( 'version-compare-url-help' )->text() )
+			);
 			$htmlForm->prepareForm()->displayForm( false );
 		}
 
@@ -79,9 +79,10 @@ class SpecialVersionCompare extends IncludableSpecialPage {
 				'class' => 'version-compare-result',
 				'data-url1' => $url1,
 				'data-url2' => $url2,
-				'data-hidediff' => $request->getBool( 'hidediff' ) ? '1' : '0',
-				'data-hidematch' => $request->getBool( 'hidematch' ) ? '1' : '0',
-				'data-ignoreversion' => $request->getBool( 'ignoreversion' ) ? '1' : '0',
+				'data-hidediff' => $filters['hidediff'] ? '1' : '0',
+				'data-hidematch' => $filters['hidematch'] ? '1' : '0',
+				'data-ignoreversion' => $filters['ignoreversion'] ? '1' : '0',
+				'data-filters' => $this->including() ? '0' : '1',
 			] ) .
 			Html::rawElement( 'noscript', [],
 				Html::element( 'p', [ 'class' => 'error' ],
