@@ -35,3 +35,9 @@
 .version-compare-different {
 	color: darkgoldenrod;
 }
+
+.version-compare-paste textarea {
+	box-sizing: border-box;
+	width: 100%;
+	font-family: monospace;
+}
