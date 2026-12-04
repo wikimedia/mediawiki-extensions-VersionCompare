@@ -13,8 +13,6 @@
 	"version-compare-no-version": "brez različice",
 	"version-compare-no-logo": "ni logotipa",
 	"version-compare-url-error": "Napaka pri pridobivanju podatkov od $1.",
-	"version-compare-url-field-help-1": "URL API-ja (konča se z api.php) prvega vikija za primerjavo. Če bo polje ostalo prazno, bo uporabljen trenutni viki.",
-	"version-compare-url-field-help-2": "URL API-ja (konča se z api.php) drugega vikija za primerjavo. Če bo polje ostalo prazno, bo uporabljen trenutni viki.",
 	"version-compare-hide-diff-field-label": "Skrij razširitve/preobleke, ki so drugačne",
 	"version-compare-hide-match-field-label": "Skrij razširitve/preobleke, ki se ujemajo",
 	"version-compare-ignore-version-field-label": "Prezri različico pri odločanju, ali se razširitve/preobleke ujemajo"
