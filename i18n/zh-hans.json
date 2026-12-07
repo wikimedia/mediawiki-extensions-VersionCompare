@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Anterdc99",
+			"GuoPC",
 			"Liuxinyu970226"
 		]
 	},
@@ -14,7 +15,18 @@
 	"version-compare-no-version": "无版本",
 	"version-compare-no-logo": "无标志",
 	"version-compare-url-error": "从$1获取数据时出错。",
+	"version-compare-url-help": "请输入各wiki的API URL（以api.php结尾）以进行比较。留空其中一个以使用本wiki。",
 	"version-compare-hide-diff-field-label": "隐藏有别的扩展或皮肤",
 	"version-compare-hide-match-field-label": "隐藏相符的扩展或皮肤",
-	"version-compare-ignore-version-field-label": "确定扩展或皮肤是否相符时忽略版本"
+	"version-compare-ignore-version-field-label": "确定扩展或皮肤是否相符时忽略版本",
+	"version-compare-noscript": "wiki比较需要启用JavaScript。",
+	"version-compare-loading": "加载中…",
+	"version-compare-url-invalid": "$1不是有效的http或https URL。",
+	"version-compare-private-error": "$1是私有wiki，或其不允许本wiki读取其版本信息。",
+	"version-compare-paste-help": "若仍要比较，请在您可以读取该wiki的浏览器中打开其API响应，复制所有内容，然后粘贴至此处。",
+	"version-compare-paste-link": "打开API响应",
+	"version-compare-paste-label": "$1的API响应",
+	"version-compare-paste-button": "比较",
+	"version-compare-paste-invalid": "不是有效的API响应。请复制完整响应并重试。",
+	"version-compare-filters": "过滤器"
 }
