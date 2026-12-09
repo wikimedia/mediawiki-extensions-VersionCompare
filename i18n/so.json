@@ -1,0 +1,18 @@
+{
+	"@metadata": {
+		"authors": [
+			"AhmedG612"
+		]
+	},
+	"version-compare-url-help": "Geli URL-ka API-ga (oo ku dhammaanaya api.php) ee wiki kasta oo la isbarbar dhigayo. Mid madhan uga tag si aad u isticmaasho wiki-gan.",
+	"version-compare-noscript": "Isbarbar dhigga wiki-yadu wuxuu u baahan yahay JavaScript.",
+	"version-compare-loading": "Soo raraya…",
+	"version-compare-url-invalid": "$1 ma aha URL HTTP ama HTTPS oo sax ah.",
+	"version-compare-private-error": "$1 waa wiki gaar ah, ama uma oggola wiki-gan inuu akhriyo xogta noociisa.",
+	"version-compare-paste-help": "Si kastaba ha ahaatee, si aad u isbarbar dhigto, ku fur jawaabteeda API-ga biraawsar aad ka akhrisan karto wiki-gaas, nuqul ka samee dhammaanteed, dabadeedna halkan ku dheji.",
+	"version-compare-paste-link": "Fur jawaabta API-ga",
+	"version-compare-paste-label": "Jawaabta API-ga ee $1",
+	"version-compare-paste-button": "Isbarbar dhig",
+	"version-compare-paste-invalid": "Tani ma aha jawaab API oo sax ah. Nuqul ka samee jawaabta oo dhan oo mar kale isku day.",
+	"version-compare-filters": "Shaandho"
+}

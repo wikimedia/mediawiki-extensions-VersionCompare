@@ -15,10 +15,19 @@
 	"version-compare-no-logo": "sen logotipo",
 	"version-compare-url-error": "Erro ao obter os datos de $1.",
 	"version-compare-url-field-label-1": "URL da API n.º 1:",
-	"version-compare-url-field-help-1": "URL da API (que remata en «api.php») do primeiro wiki a comparar. Usarase o wiki actual se se deixa en branco.",
 	"version-compare-url-field-label-2": "URL da API n.º 2:",
-	"version-compare-url-field-help-2": "URL da API (que remata en «api.php») do segundo wiki a comparar. Usarase o wiki actual se se deixa en branco.",
+	"version-compare-url-help": "Introduce o enderezo URL da API (que termina en «api.php») dos wikis que se van comparar. Deixa un en branco para usar este wiki.",
 	"version-compare-hide-diff-field-label": "Agochar as extensións/aparencias que sexan diferentes",
 	"version-compare-hide-match-field-label": "Agochar as extensións/aparencias que coincidan",
-	"version-compare-ignore-version-field-label": "Ignorar a versión para decidir se as extensións/aparencias coinciden"
+	"version-compare-ignore-version-field-label": "Ignorar a versión para decidir se as extensións/aparencias coinciden",
+	"version-compare-noscript": "A comparación de wikis necesita JavaScript.",
+	"version-compare-loading": "Cargando…",
+	"version-compare-url-invalid": "$1 non é un enderezo URL HTTP ou HTTPS válido.",
+	"version-compare-private-error": "$1 é un wiki privado ou non permite que este wiki lea a súa información de versión.",
+	"version-compare-paste-help": "Para comparalo igualmente, abre a resposta da API nun navegador onde poidas ler ese wiki, copia todo e pégao aquí.",
+	"version-compare-paste-link": "Abrir a resposta da API",
+	"version-compare-paste-label": "Resposta da API para $1",
+	"version-compare-paste-button": "Comparar",
+	"version-compare-paste-invalid": "Esa non é unha resposta de API válida. Copia a resposta completa e inténtao de novo.",
+	"version-compare-filters": "Filtros"
 }

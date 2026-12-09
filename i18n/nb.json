@@ -14,9 +14,7 @@
 	"version-compare-no-logo": "ingen logo",
 	"version-compare-url-error": "Feil under henting av data fra $1.",
 	"version-compare-url-field-label-1": "API-URL #1:",
-	"version-compare-url-field-help-1": "API-URL (slutter på api.php) til den første wikien som skal sammenlignes. Bruk den gjeldende wikien hvis den er tom.",
 	"version-compare-url-field-label-2": "API-URL #2:",
-	"version-compare-url-field-help-2": "API-URL (slutter på api.php) til den andre wikien som skal sammenlignes. Bruk den gjeldende wikien hvis den er tom.",
 	"version-compare-hide-diff-field-label": "Skjul utvidelser/drakter som er forskjellige",
 	"version-compare-hide-match-field-label": "Skjul utvidelser/drakter som matcher",
 	"version-compare-ignore-version-field-label": "Ignorer versjon når det skal bestemmes hvilke utvidelser/drakter som matcher"

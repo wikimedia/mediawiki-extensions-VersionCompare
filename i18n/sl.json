@@ -13,9 +13,18 @@
 	"version-compare-no-version": "brez različice",
 	"version-compare-no-logo": "ni logotipa",
 	"version-compare-url-error": "Napaka pri pridobivanju podatkov od $1.",
-	"version-compare-url-field-help-1": "URL API-ja (konča se z api.php) prvega vikija za primerjavo. Če bo polje ostalo prazno, bo uporabljen trenutni viki.",
-	"version-compare-url-field-help-2": "URL API-ja (konča se z api.php) drugega vikija za primerjavo. Če bo polje ostalo prazno, bo uporabljen trenutni viki.",
+	"version-compare-url-help": "Vnesite URL-APIJA (ki se konča z api.php) vsakega vikija za primerjavo. Pustite enega praznega za uporabo tega vikija.",
 	"version-compare-hide-diff-field-label": "Skrij razširitve/preobleke, ki so drugačne",
 	"version-compare-hide-match-field-label": "Skrij razširitve/preobleke, ki se ujemajo",
-	"version-compare-ignore-version-field-label": "Prezri različico pri odločanju, ali se razširitve/preobleke ujemajo"
+	"version-compare-ignore-version-field-label": "Prezri različico pri odločanju, ali se razširitve/preobleke ujemajo",
+	"version-compare-noscript": "Primerjava vikijev zahteva JavaScript.",
+	"version-compare-loading": "Nalaganje ...",
+	"version-compare-url-invalid": "$1 ni veljaven http ali https URL.",
+	"version-compare-private-error": "$1 je zasebni viki ali ne omogoča temu vikiju, da bere njegove informacije o različici.",
+	"version-compare-paste-help": "Če želite vseeno primerjati, odprite API-odgovor v brskalniku, kjer lahko berete ta viki, ga skopirajte v celoti in prilepite tukaj.",
+	"version-compare-paste-link": "Odpri API-odgovor",
+	"version-compare-paste-label": "API-odziv za $1",
+	"version-compare-paste-button": "Primerjaj",
+	"version-compare-paste-invalid": "To ni veljaven API-odgovor. Skopirajte celotni odgovor in poskusite znova.",
+	"version-compare-filters": "Filtri"
 }

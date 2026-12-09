@@ -11,5 +11,10 @@
 	"version-compare-no-version": "nessuna versione",
 	"version-compare-hide-diff-field-label": "Nascondi estensioni/temi che sono differenti",
 	"version-compare-hide-match-field-label": "Nascondi estensioni/temi che corrispondono",
-	"version-compare-ignore-version-field-label": "Ignora la versione quando decidi se estensioni/temi corrispondono"
+	"version-compare-ignore-version-field-label": "Ignora la versione quando decidi se estensioni/temi corrispondono",
+	"version-compare-loading": "Caricamento…",
+	"version-compare-private-error": "$1 è un wiki privato, o non consente a questo wiki di leggere le informazioni sulla versione.",
+	"version-compare-paste-label": "Risposta API per $1",
+	"version-compare-paste-button": "Confronta",
+	"version-compare-filters": "Filtri"
 }
