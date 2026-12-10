@@ -9,5 +9,6 @@
 	"version-compare-database-label": "Datebank",
 	"version-compare-no-version": "keng Versioun",
 	"version-compare-no-logo": "kee Logo",
-	"version-compare-url-field-label-2": "API-URL #2:"
+	"version-compare-url-field-label-2": "API-URL #2:",
+	"version-compare-paste-label": "API-Äntwert fir $1"
 }
