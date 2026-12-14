@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"Jerrykim306",
 			"Tensama0415",
 			"Ykhwong"
 		]
@@ -16,5 +17,6 @@
 	"version-compare-url-error": "$1(으)로부터 데이터를 가져오는 중 오류가 발생했습니다.",
 	"version-compare-hide-diff-field-label": "서로 다른 확장 기능/스킨 숨기기",
 	"version-compare-hide-match-field-label": "일치하는 확장 기능/스킨 숨기기",
-	"version-compare-ignore-version-field-label": "확장 기능/스킨이 일치하는지 판단할 때 버전 무시"
+	"version-compare-ignore-version-field-label": "확장 기능/스킨이 일치하는지 판단할 때 버전 무시",
+	"version-compare-paste-button": "비교하기"
 }
