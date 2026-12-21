@@ -1,10 +1,31 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
+	"versioncompare": "ورژن دا موازنہ",
+	"version-compare-desc": "ݙو وکیاں دے درمیان بنیادی جز تے ایکسٹینشن ورژناں دا موازنہ ݙکھاؤ",
+	"version-compare-database-label": "ڈیٹا بیس",
+	"version-compare-extension-count-label": "ساریاں ایکسٹینشناں تے سکناں دی کل تعداد",
+	"version-compare-unique-extension-count-label": "صرف ایں وکی تے ایکسٹینشناں تے سکناں دی تعداد",
+	"version-compare-same-extension-count-label": "ݙوہائیں وکیاں تے ایکسٹینشناں تے سکناں دی تعداد",
 	"version-compare-no-version": "کوئی ورژن کائنی",
 	"version-compare-no-logo": "کوئی لوگو کائنی",
-	"version-compare-paste-button": "موازنہ کرو"
+	"version-compare-url-error": "$1 توں ڈیٹا گھنݨ وچ خرابی۔",
+	"version-compare-url-help": "موازنہ کرݨ کیتے ہر وکی دا API URL (api.php تے مکدا) داخل کرو۔ ایہ وکی ورتݨ کیتے ہک خالی چھوڑ ݙیو۔",
+	"version-compare-hide-diff-field-label": "وکھریاں ایکسٹینشناں/سکن لُکاؤ",
+	"version-compare-hide-match-field-label": "میل کھاندیاں ایکسٹینشناں/سکن لُکاؤ",
+	"version-compare-ignore-version-field-label": "فیصلہ کرݨ ویلے ورژن نظر انداز کرو جو ایکسٹینشناں/سکن میل کھاندیاں ہن یا کائنی",
+	"version-compare-noscript": "وکیاں دا موازنہ کرݨ کیتے JavaScript لوڑ ہے۔",
+	"version-compare-loading": "لوڈ تھیندا پیا ہے…",
+	"version-compare-url-invalid": "$1 درست http یا https URL کائنی ہے۔",
+	"version-compare-private-error": "$1 نجی وکی ہے، یا ایہ ایں وکی کوں اوندی ورژن معلومات پڑھݨ کائنی ݙیندی۔",
+	"version-compare-paste-help": "ول وی موازنہ کرݨ کیتے، اوندا API جواب اوں براؤزر وچ کھولو جتھاں تساں او وکی پڑھ سڳدے او، اوندا سارا نقل کرو، تے اتھاں پیسٹ کرو۔",
+	"version-compare-paste-link": "API جواب کھولو",
+	"version-compare-paste-label": "$1 کیتے API جواب",
+	"version-compare-paste-button": "موازنہ کرو",
+	"version-compare-paste-invalid": "ایہ درست API جواب کائنی ہے۔ سارا جواب نقل کرو تے وَل کوشش کرو۔",
+	"version-compare-filters": "فلٹر"
 }
